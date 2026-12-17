@@ -16,6 +16,7 @@ body {
   font:
     14px/1.55 Arial,
     sans-serif;
+  padding-bottom: 32px;
 }
 .skip {
   position: fixed;
@@ -28,6 +29,7 @@ body {
   top: 0;
 }
 :focus-visible {
+  scroll-margin-block: 100px 120px;
   outline: 3px solid #b24e21;
   outline-offset: 2px;
 }
@@ -75,7 +77,8 @@ img {
 nav,
 .primary,
 small,
-.bar select {
+.bar select,
+footer {
   font:
     600 11px/1.4 Arial,
     sans-serif;
@@ -286,7 +289,20 @@ s {
   color: #70665e;
   margin: 0 4px;
 }
+footer {
+  height: 28px;
+  position: fixed;
+  bottom: 0;
+  text-align: center;
+  width: 100%;
+  background: var(--paper);
+  padding: 7px;
+  font-size: 9px;
+  z-index: 3;
+  border-top: 1px solid var(--line);
+}
 dialog {
+  max-height: calc(100dvh - 64px);
   padding: 32px;
   border: none;
   color: inherit;
@@ -603,7 +619,8 @@ input[type="radio"] {
 @media print {
   header,
   .notice,
-  button {
+  button,
+  footer {
     display: none !important;
   }
 }

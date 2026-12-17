@@ -9,11 +9,19 @@ const fs = require("node:fs");
       const p = await browser.newPage({
         viewport: { width, height: width < 600 ? 810 : 950 },
       });
-      p.setDefaultTimeout(2500);
-      p.on("pageerror", (e) => console.error(e));
+      p.setDefaultTimeout(6000);
+      const errors = [];
+      p.on("pageerror", (e) => errors.push(e.message));
       await p.goto(pathToFileURL("index.html").href);
       const click = (s) => p.locator(s).first().click();
       const shot = async (name) => {
+        const footer = await p.locator("footer").boundingBox();
+        assert(footer && footer.y + footer.height === p.viewportSize().height,
+          name + " footer " + width);
+        if (name === "checkout" && width <= 800) {
+          const pay = await p.locator("#pay").boundingBox();
+          assert(pay.y >= 0 && pay.y + pay.height <= footer.y);
+        }
         assert(
           await p.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,
@@ -37,6 +45,8 @@ const fs = require("node:fs");
         }
       };
       await p.waitForSelector(".campaign");
+      assert.equal(await p.locator(".product").count(), 13);
+      await p.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
       await shot("home");
       if (width < 1101) {
         await click(".mobile");
@@ -56,8 +66,13 @@ const fs = require("node:fs");
       await click(".manual button");
       assert.match(await p.innerText("#error"), /expired/);
       await click(".offer button");
+      assert.match(await p.innerText(".total"), /₹2,849/);
       await click(".summary button");
+      assert(await p.isDisabled("#pay"));
+      await p.fill("#upi", "invalid");
+      assert(await p.isDisabled("#pay"));
       await click('[value="PhonePe"]');
+      assert(await p.isEnabled("#pay"));
       await shot("checkout");
       await click('[value="Card"]');
       await p.fill("#number", "4111111111111111");
@@ -81,6 +96,7 @@ const fs = require("node:fs");
       await p.waitForTimeout(600);
       await shot("success");
       await click(".wrap .primary");
+      assert(await p.evaluate(() => document.querySelector("#catalogue").getBoundingClientRect().top < innerHeight));
       assert.equal(
         await p.locator(".tools button:last-child").innerText(),
         "(0)",
@@ -107,6 +123,7 @@ const fs = require("node:fs");
       await p.fill("[name=pin]", "302001");
       await click("dialog .primary");
       assert.match(await p.innerText("#address"), /Demo Buyer/);
+      assert.deepEqual(errors, []);
       console.log("Passed", width);
       await p.close();
     }

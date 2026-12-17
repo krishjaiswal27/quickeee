@@ -180,5 +180,5 @@ function successView() {
     <p>${receipt.method} · Estimated delivery by ${receipt.delivery}</p>
     ${receipt.items.map((i) => `<div class="line">${photo(i.id)}<div><h3>${collection[i.id].name}</h3>${i.size} × ${i.qty}</div>${money(collection[i.id].price * i.qty)}</div>`).join("")}
     ${receipt.saving ? "<p>" + receipt.code + " · −" + money(receipt.saving) + "</p>" : ""}<p>Delivery · ${receipt.deliveryFee ? money(receipt.deliveryFee) : "Free"}</p><button class="link" onclick="window.print()">Print or save receipt</button>
-    <button class="primary" onclick="home()">Continue shopping</button></div>`;
+    <button class="primary" onclick="shop('All')">Continue shopping</button></div>`;
 }

@@ -250,6 +250,7 @@ function undoRemove() {
 function couponView() {
   const list = deals(totals.subtotal);
   return `<div class="wrap narrow">${back("bag", "Shopping bag")}<h1>Coupons</h1>
+  <p>Bag subtotal · ${money(totals.subtotal)}${state.code ? " · Applied " + state.code : ""}</p>
   <form class="manual" onsubmit="event.preventDefault();applyCode(this.promo.value.trim().toUpperCase())">
   <input aria-label="Coupon code" name="promo" placeholder="Enter a code" required><button class="primary">Apply</button></form>
   <em role="alert" id="error"></em>
