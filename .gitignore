@@ -1,0 +1,14 @@
+node_modules/
+.env*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+.vercel/
+dist/
+test-results/
+*.pdf
+website.md
+screencapture-*.png
