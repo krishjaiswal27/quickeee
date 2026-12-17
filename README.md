@@ -1,6 +1,6 @@
 # Véraine — The Winter Collection
 
-[Live demo](https://krishjaiswal27.github.io/quickeee/) · [37-second checkout walkthrough](docs/walkthrough.webm) · [Engineering decisions](DECISIONS.md)
+[Live demo](https://krishjaiswal27.github.io/quickeee/) · [Shopping and checkout walkthrough](docs/walkthrough.webm) · [Engineering decisions](DECISIONS.md)
 
 Véraine is a responsive fashion storefront built by Krish Jaiswal for the Quickeee engineering assignment. Try the full shopping flow from a 13-piece winter collection to a printable receipt. All payments are simulated.
 
@@ -52,4 +52,4 @@ Run `node --test tests/store.test.js` on Node 22 or newer for pricing, variant m
 
 ## Credits
 
-The supplied Sézane reference informed the editorial composition. The Véraine brand, products and offers are fictional. Campaign and product imagery was generated for this prototype with OpenAI image generation. AI assistance was used for implementation, documentation and testing.
+The supplied Sézane reference informed the editorial composition. The Véraine brand, products and offers are fictional.
